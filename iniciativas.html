@@ -4,8 +4,10 @@
   		<meta charset="UTF-8">
   		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/iniciativas.css">
   		<title>EcoCampus</title>
         <link rel="icon" href="img/UPVlogo.png" type="image/png">
+        <script src="js/iniciativas.js" defer></script>
 	</head>
     <body>
         <header class="cabecera">
@@ -20,8 +22,81 @@
                     </nav>
             </div>
         </header>
-        <main>
+        <main id="contenido" class="contenedor">
+            <header class="intro">
+                <p class="eyebrow">04 / Participa</p>
+                <h1>Haz sitio a una buena idea.</h1>
+                <p>Propuestas ficticias para demostrar los filtros y los formularios del proyecto. No son convocatorias ni inscripciones oficiales de la UPV.</p>
+            </header>
 
+            <div class="filtros">
+                <div class="campo">
+                    <label for="filtro-ods">ODS</label>
+                    <select id="filtro-ods">
+                        <option value="todos">Todos</option>
+                        <option value="11">ODS 11</option>
+                        <option value="12">ODS 12</option>
+                        <option value="13">ODS 13</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="filtro-tipo">Tipo de acción</label>
+                    <select id="filtro-tipo">
+                        <option value="todos">Todos</option>
+                        <option value="taller">Taller</option>
+                        <option value="voluntariado">Voluntariado</option>
+                        <option value="reto">Reto</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="orden">Ordenar</label>
+                    <select id="orden">
+                        <option value="nombre">Nombre A–Z</option>
+                        <option value="duracion">Menor duración</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="iniciativas-estado" class="estado" role="status"></p>
+            <div class="grid" id="iniciativas"></div>
+
+            <section class="seccion panel" aria-labelledby="inscripciones-titulo">
+                <h2 id="inscripciones-titulo">Tus pruebas de inscripción</h2>
+                <p class="nota">Solo se guardan los títulos en memoria mientras esta página esté abierta. No se conserva el nombre ni el correo. Al recargar se pierde el estado.</p>
+                <ul id="mis-inscripciones">
+                    <li>Todavía no has probado ninguna inscripción.</li>
+                </ul>
+            </section>
+
+            <dialog id="modal" class="modal" aria-labelledby="modal-titulo">
+                <button class="cierre" type="button" id="cerrar-modal" aria-label="Cerrar formulario">×</button>
+                <h2 id="modal-titulo">Probar inscripción</h2>
+                <p id="actividad-descripcion"></p>
+                <form id="inscripcion">
+                    <p class="nota">Demostración local: utiliza datos ficticios.</p>
+                    <div class="campo">
+                        <label for="nombre">Nombre de prueba</label>
+                        <input id="nombre" name="nombre" maxlength="60" required>
+                    </div>
+                    <div class="campo">
+                        <label for="correo">Correo de prueba</label>
+                        <input id="correo" name="correo" type="email" maxlength="120" placeholder="alumno@example.com" required>
+                    </div>
+                    <div class="campo">
+                        <label for="colectivo">Colectivo</label>
+                        <select id="colectivo" name="colectivo">
+                            <option>Estudiante</option>
+                            <option>PDI / PAS</option>
+                            <option>Visitante</option>
+                        </select>
+                    </div>
+                    <label class="check">
+                        <input id="acepta" type="checkbox" required> Entiendo que esta inscripción es una simulación.
+                    </label>
+                    <button class="primario" type="submit">Confirmar prueba</button>
+                </form>
+                <p id="inscripcion-estado" class="estado" role="status"></p>
+            </dialog>
         </main>
         <footer>
             <div class="contenedor">

@@ -1,0 +1,147 @@
+/* Sección Hero */
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+}
+
+.hero p {
+    color: var(--color-suave);
+    max-width: 55ch;
+    margin: 0 0 1.5rem;
+}
+
+.hero-art {
+    background-color: var(--color-papel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.hero-art span {
+    font-size: 0.85rem;
+    color: var(--color-suave);
+    font-weight: 600;
+}
+
+.hero-art .enorme {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-acento);
+    margin: 0;
+}
+
+/* Estadísticas */
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    background-color: var(--color-papel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+    margin-bottom: 3.5rem;
+    text-align: center;
+}
+
+.estadisticas strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--color-acento);
+    line-height: 1.2;
+}
+
+/* Tarjetas de acceso directo */
+.tarjeta.acceso {
+    text-decoration: none;
+    color: var(--color-texto);
+    transition: transform 0.15s, border-color 0.2s, background-color 0.2s;
+}
+
+.tarjeta.acceso:hover,
+.tarjeta.acceso:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--color-acento);
+    background-color: var(--color-papel);
+}
+
+.tarjeta .etiqueta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-suave);
+}
+
+.tarjeta h3 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.tarjeta p {
+    font-size: 0.95rem;
+    color: var(--color-suave);
+    margin: 0 0 0.75rem;
+    flex-grow: 1;
+}
+
+.tarjeta span:last-child {
+    font-weight: 700;
+    color: var(--color-acento);
+    font-size: 0.9rem;
+}
+
+/* Carrusel de consejos */
+.panel.carrusel {
+    background-color: var(--color-papel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+}
+
+.panel.carrusel h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+}
+
+.panel.carrusel p {
+    color: var(--color-suave);
+    margin: 0 0 1.5rem;
+}
+
+.panel.carrusel button {
+    padding: 0.4rem 0.85rem;
+    font-size: 1rem;
+}
+
+.panel.carrusel button:hover,
+.panel.carrusel button:focus-visible {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+#diapositiva {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-suave);
+    padding-inline: 0.5rem;
+}
+
+@media (max-width: 760px) {
+    .hero,
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+}

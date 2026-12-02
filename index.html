@@ -4,10 +4,13 @@
   		<meta charset="UTF-8">
   		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/index.css">
+        <script src="js/index.js"></script>
   		<title>EcoCampus</title>
         <link rel="icon" href="img/UPVlogo.png" type="image/png">
 	</head>
     <body>
+        <a class="salto" href="#contenido">Saltar al contenido</a>
         <header class="cabecera">
             <div class="contenedor cabecera-interior">
                 <a class="marca" href="index.html"><img src="img/UPVlogo.png">EcoCampus</a>
@@ -20,8 +23,71 @@
                     </nav>
             </div>
         </header>
-        <main>
+        <main id="contenido" class="contenedor">
+            <section class="hero" aria-labelledby="titulo">
+                <div>
+                    <p class="eyebrow">Comunidad universitaria · Sostenibilidad</p>
+                    <h1 id="titulo">Un campus mejor empieza contigo.</h1>
+                    <p>Pequeñas decisiones, todos los días. Descubre recursos, revisa tus hábitos y encuentra una forma de participar.</p>
+                    <div class="fila acciones">
+                        <a class="boton primario" href="calculadora.html">Revisar mis hábitos →</a>
+                        <a class="boton" href="mapa.html">Explorar el campus</a>
+                    </div>
+                </div>
+                <aside class="hero-art" aria-label="Objetivos de EcoCampus">
+                    <span>ENCUENTRA / CALCULA / ACTÚA</span>
+                    <p class="enorme">El cambio<br>es local.</p>
+                    <span>ODS 11 · Comunidades sostenibles<br>ODS 12 · Consumo responsable<br>ODS 13 · Acción por el clima</span>
+                </aside>
+            </section>
 
+            <section class="estadisticas" aria-label="Estructura del proyecto">
+                <div><strong data-contador="5">5</strong>secciones para actuar</div>
+                <div><strong data-contador="3">3</strong>ODS de referencia</div>
+                <div><strong data-contador="8">8</strong>residuos en el reto</div>
+            </section>
+
+            <section class="seccion" aria-labelledby="explorar">
+                <p class="eyebrow">Tu siguiente paso</p>
+                <h2 id="explorar">Menos dudas. Más acción.</h2>
+                <div class="grid">
+                    <a class="tarjeta acceso" href="mapa.html">
+                        <span class="etiqueta">01 / Encuentra</span>
+                        <h3>Muévete por el campus</h3>
+                        <p>Consulta mapas oficiales de aparcabicis, infladores y recarga eléctrica.</p>
+                        <span>Ver recursos →</span>
+                    </a>
+                    <a class="tarjeta acceso" href="calculadora.html">
+                        <span class="etiqueta">02 / Calcula</span>
+                        <h3>Pon tus hábitos en perspectiva</h3>
+                        <p>Explora un escenario didáctico y recibe recomendaciones personalizadas.</p>
+                        <span>Hacer el cálculo →</span>
+                    </a>
+                    <a class="tarjeta acceso" href="reciclaje.html">
+                        <span class="etiqueta">03 / Aprende</span>
+                        <h3>Cada residuo en su lugar</h3>
+                        <p>Busca un residuo y practica su clasificación con nuestro reto interactivo.</p>
+                        <span>Abrir la guía →</span>
+                    </a>
+                    <a class="tarjeta acceso" href="iniciativas.html">
+                        <span class="etiqueta">04 / Participa</span>
+                        <h3>Las ideas crecen en comunidad</h3>
+                        <p>Explora propuestas de voluntariado y prueba una inscripción de demostración.</p>
+                        <span>Explorar propuestas →</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="panel carrusel" aria-labelledby="consejo-titulo">
+                <p class="eyebrow">Un hábito para hoy</p>
+                <h2 id="consejo-titulo">Trae tu botella reutilizable</h2>
+                <p id="consejo-texto">Evita comprar un nuevo envase cada vez que necesites beber agua.</p>
+                <div class="fila">
+                    <button id="anterior" type="button" aria-label="Consejo anterior">←</button>
+                    <span id="diapositiva" aria-live="polite">1 / 3</span>
+                    <button id="siguiente" type="button" aria-label="Consejo siguiente">→</button>
+                </div>
+            </section>
         </main>
         <footer>
             <div class="contenedor">
