@@ -4,8 +4,10 @@
   		<meta charset="UTF-8">
   		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/mapa.css">
   		<title>EcoCampus</title>
         <link rel="icon" href="img/UPVlogo.png" type="image/png">
+        <script src="js/mapa.js" defer></script>
 	</head>
     <body>
         <header class="cabecera">
@@ -20,8 +22,50 @@
                     </nav>
             </div>
         </header>
-        <main>
+        <main id="contenido" class="contenedor">
+            <header class="intro">
+                <p class="eyebrow">01 / Encuentra</p>
+                <h1>Recursos para moverte mejor.</h1>
+                <p>Visor de mapas publicados por la Unidad de Medio Ambiente de la UPV. No se han inventado ubicaciones de fuentes o contenedores.</p>
+            </header>
 
+            <div class="filtros">
+                <div class="campo">
+                    <label for="recurso">Categoría</label>
+                    <select id="recurso">
+                        <option value="todos">Todos los recursos</option>
+                        <option value="bici">Aparcabicis</option>
+                        <option value="inflador">Infladores</option>
+                        <option value="recarga">Recarga eléctrica</option>
+                    </select>
+                </div>
+                <button id="cambiar-vista" type="button" aria-pressed="false">Mostrar solo listado</button>
+            </div>
+
+            <section id="visor" aria-labelledby="mapa-titulo">
+                <h2 id="mapa-titulo">Mapa de movilidad</h2>
+                <iframe id="mapa" class="mapa" title="Mapa oficial UPV: aparcamientos para bicicletas en Vera" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/d/embed?mid=1SKDIJ2c39mj5eHTFX3Uz4vezwK9DT5q1"></iframe>
+                <p class="nota">El mapa requiere Internet y es servido por Google. Si no se carga, usa el enlace de apertura externa del listado.</p>
+            </section>
+
+            <section class="seccion" aria-labelledby="recursos">
+                <h2 id="recursos">Directorio de mapas</h2>
+                <p id="mapa-estado" class="estado" role="status"></p>
+                <div class="tabla-contenedor">
+                    <table>
+                        <caption>Recursos de movilidad del campus de Vera</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Recurso</th>
+                                <th scope="col">Uso</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="puntos"></tbody>
+                    </table>
+                </div>
+                <p id="detalle-punto" class="aviso">Selecciona un recurso para consultar su mapa.</p>
+            </section>
         </main>
         <footer>
             <div class="contenedor">
