@@ -1,0 +1,257 @@
+/* Buscador de residuos */
+.buscador-seccion {
+    margin-bottom: 3.5rem;
+}
+
+.buscador-seccion h2 {
+    font-size: 1.6rem;
+    margin: 0 0 1rem;
+}
+
+.campo-busqueda {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 480px;
+    margin-bottom: 1rem;
+}
+
+.campo-busqueda label {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.campo-busqueda input[type="search"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.campo-busqueda input[type="search"]:focus-visible {
+    outline: 2px solid var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+.campo-busqueda small {
+    color: var(--color-suave);
+}
+
+/* Tarjetas de resultados de búsqueda */
+.buscador-seccion .grid {
+    margin-bottom: 1.25rem;
+}
+
+.tarjeta h3 {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.tarjeta strong {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--color-papel);
+    border: 1px solid var(--color-borde);
+    color: var(--color-acento);
+    font-size: 0.85rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+.tarjeta p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.tarjeta .nota {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--color-borde);
+}
+
+.vacio {
+    grid-column: 1 / -1;
+    background-color: var(--color-papel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1.25rem;
+    color: var(--color-suave);
+    margin: 0;
+}
+
+/* Reto interactivo (Drag & Drop + Teclado) */
+.juego-panel {
+    background-color: var(--color-papel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+}
+
+.juego-panel > p {
+    color: var(--color-suave);
+    margin: 0 0 1.25rem;
+}
+
+.cabecera-juego {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+#marcador {
+    font-size: 1.1rem;
+}
+
+#reiniciar-juego {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.9rem;
+}
+
+#reiniciar-juego:hover,
+#reiniciar-juego:focus-visible {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+#juego-estado {
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#juego-estado.error {
+    border-color: #b42318;
+    color: #912018;
+    background-color: #fef3f2;
+}
+
+#juego-estado.correcto {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+}
+
+/* Bandeja de fichas arrastrables */
+.residuos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    min-height: 3.2rem;
+    padding: 1rem;
+    background-color: var(--color-fondo);
+    border: 1px dashed var(--color-suave);
+    border-radius: 8px;
+    margin-bottom: 1.75rem;
+}
+
+.residuo {
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    user-select: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background-color: var(--color-papel);
+    font-size: 0.9rem;
+    cursor: grab;
+    transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+}
+
+.residuo:hover:not(:disabled),
+.residuo:focus-visible:not(:disabled) {
+    border-color: var(--color-acento);
+    transform: translateY(-2px);
+}
+
+.residuo[aria-pressed="true"] {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+.residuo:disabled {
+    cursor: default;
+    opacity: 0.95;
+    background-color: var(--color-fondo);
+    color: var(--color-acento);
+    border-color: var(--color-acento);
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+}
+
+/* Contenedores destino */
+.contenedores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+    gap: 1rem;
+}
+
+.cubo {
+    background-color: var(--color-fondo);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 150px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.cubo[data-sobre="true"] {
+    border-color: var(--color-acento);
+    border-style: dashed;
+    background-color: var(--color-papel);
+}
+
+.cubo > button {
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    background-color: var(--color-papel);
+    font-size: 0.88rem;
+}
+
+.cubo > button:hover,
+.cubo > button:focus-visible {
+    border-color: var(--color-acento);
+}
+
+.punto {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.cubo[data-color="amarillo"] .punto { background-color: #eab308; }
+.cubo[data-color="azul"] .punto { background-color: #2563eb; }
+.cubo[data-color="verde"] .punto { background-color: #16a34a; }
+.cubo[data-color="marron"] .punto { background-color: #78350f; }
+.cubo[data-color="limpio"] .punto { background-color: #64748b; }
+
+.depositados {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+@media (max-width: 760px) {
+    .buscador-seccion .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .juego-panel {
+        padding: 1.25rem;
+    }
+}
