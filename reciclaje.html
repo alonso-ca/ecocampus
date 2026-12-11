@@ -1,27 +1,59 @@
 <!DOCTYPE html>
-	<html lang="en">
+	<html lang="es">
 	<head>
   		<meta charset="UTF-8">
   		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="css/style.css">
-  		<title>EcoCampus</title>
+        <link rel="stylesheet" href="css/reciclaje.css">
+        <title>Reciclaje | EcoCampus</title>
         <link rel="icon" href="img/UPVlogo.png" type="image/png">
+        <script src="js/reciclaje.js" defer></script>
 	</head>
     <body>
+        <a class="salto" href="#contenido">Saltar al contenido</a>
         <header class="cabecera">
             <div class="contenedor cabecera-interior">
-                <a class="marca" href="index.html"><img src="img/UPVlogo.png">EcoCampus</a>
+                <a class="marca" href="index.html"><img src="img/UPVlogo.png" alt="UPV">EcoCampus</a>
                     <nav class="navegacion" aria-label="Navegación principal">
                         <a href="index.html">Inicio</a>
                         <a href="mapa.html">Mapa</a>
                         <a href="calculadora.html">Calculadora</a>
-                        <a href="reciclaje.html"aria-current="page">Reciclaje</a>
+                        <a href="reciclaje.html" aria-current="page">Reciclaje</a>
                         <a href="iniciativas.html">Iniciativas</a>
                     </nav>
             </div>
         </header>
-        <main>
+        <main id="contenido" class="contenedor">
+            <header class="intro">
+                <p class="eyebrow">03 / Aprende</p>
+                <h1>¿Dónde va este residuo?</h1>
+                <p>Escribe un nombre y después pon a prueba lo aprendido. Consulta siempre las indicaciones de tu municipio para residuos especiales y materia orgánica.</p>
+            </header>
 
+            <section class="buscador-seccion" aria-labelledby="buscar-titulo">
+                <h2 id="buscar-titulo">Busca antes de tirar</h2>
+                <div class="campo-busqueda">
+                    <label for="buscar-residuo">Nombre del residuo</label>
+                    <input id="buscar-residuo" type="search" placeholder="Prueba: botella, brik, pilas, ropa…" aria-controls="resultados-residuos" aria-describedby="busqueda-ayuda">
+                    <small id="busqueda-ayuda">Puedes combinar palabras. Deja el campo vacío para ver todos los residuos.</small>
+                </div>
+                <p id="busqueda-estado" class="estado" role="status"></p>
+                <div id="resultados-residuos" class="grid"></div>
+                <p class="nota">Referencia para envases: <a href="https://www.ecoembes.com/es/reduce-reutiliza-y-recicla" target="_blank" rel="noopener noreferrer">Ecoembes</a>. Los puntos limpios y la recogida textil dependen del servicio local.</p>
+            </section>
+
+            <section class="seccion juego-panel" aria-labelledby="juego-titulo">
+                <p class="eyebrow">Reto interactivo</p>
+                <h2 id="juego-titulo">Clasifica sin equivocarte.</h2>
+                <p id="instrucciones">Arrastra cada ficha al contenedor. En móvil o con teclado: selecciona una ficha y pulsa el botón del contenedor.</p>
+                <div class="fila cabecera-juego">
+                    <strong id="marcador">0 / 8 clasificados</strong>
+                    <button type="button" id="reiniciar-juego">Reiniciar reto</button>
+                </div>
+                <p id="juego-estado" class="estado" role="status">Selecciona o arrastra una ficha.</p>
+                <div id="bandeja" class="residuos" aria-label="Residuos pendientes"></div>
+                <div id="contenedores" class="contenedores"></div>
+            </section>
         </main>
         <footer>
             <div class="contenedor">
@@ -30,7 +62,7 @@
                     <span>Encuentra. Calcula. Actúa.</span>
                 </div>
                 <p class="nota">Proyecto académico independiente inspirado en la UPV. No es un servicio oficial. Las actividades y sus inscripciones son demostraciones; no se envían datos personales.</p>
-                <a href="https://www.upv.es/entidades/amapuoc/movilidad/" target="_blank" >Consultar movilidad oficial de la UPV</a>
+                <a href="https://www.upv.es/entidades/amapuoc/movilidad/" target="_blank" rel="noopener noreferrer">Consultar movilidad oficial de la UPV</a>
             </div>
         </footer>  
     </body>
